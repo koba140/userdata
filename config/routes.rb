@@ -10,8 +10,8 @@ Rails.application.routes.draw do
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
   # Defines the root path route ("/")
+  get "users/list", to: "users#list", as: "list_users"
+  get "users/success", to: "users#success", as: "success"
   resources :users
-  get "user/list", to: "user#list", as: "list_users"
-  get "user/success", to: "user#success", as: "user_created_successfully"
   root "users#index"
 end
