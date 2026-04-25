@@ -11,6 +11,7 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   resources :users
-  get "users/list", to: "user#list"
+  get "user/list", to: "user#list", as: "list_users"
+  get "user/success", to: "user#success", as: "user_created_successfully"
   root "users#index"
 end
