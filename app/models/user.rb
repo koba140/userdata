@@ -10,7 +10,13 @@ class User < ApplicationRecord
   validates :date_of_birth, presence: true
   validates_date :date_of_birth,
     before: -> { Date.current },
-    on_or_before: -> { 18.years.ago },
-    on_or_after:  -> { 120.years.ago },
-    allow_blank: true
+    comparison: {
+      on_or_after: -> { 120.years.ago },
+      message: "must be after 1900"
+    },
+    compatison: {
+      on_or_before: -> { 18.years.ago },
+      message: "must be at least 18 years old"
+    },
+    allow_blank: false
 end
