@@ -21,6 +21,7 @@ class UsersController < ApplicationController
   def success
   end
   def list
+    @users = User.all
   end
 
   private
