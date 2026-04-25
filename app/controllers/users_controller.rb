@@ -3,21 +3,25 @@ class UsersController < ApplicationController
   end
 
   def new
-    @user = User
+    @user = User.new()
   end
-  def list
-  end
+
 
   def create
     @user = User.new(user_params)
+
     if @user.save
-      redirect_to user_created_successfully
+      redirect_to success_url
     else
+      puts @user.errors.full_messages   # 👈 prints in terminal
       render :new, status: :unprocessable_entity
     end
   end
 
-
+  def success
+  end
+  def list
+  end
 
   private
 
