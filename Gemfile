@@ -67,5 +67,4 @@ end
 
 
 
-gem "validates_timeliness"
 gem "rspec-rails"
