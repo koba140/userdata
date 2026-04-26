@@ -2,6 +2,7 @@
 
 <% if @user.errors.any? %>
   <div>
+    <h1>Failed to create a user</h1>
     <h2><%= pluralize(@user.errors.count, "error") %> prevented saving:</h2>
     <ul>
       <% @user.errors.full_messages.each do |message| %>
